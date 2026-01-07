@@ -71,6 +71,14 @@ def cube_number():
         return jsonify({"result": x ** 3})
     except ValueError:
         return jsonify({"error": "Invalid input: 'x' must be an integer"}), 400
+
+# 6. Greet User (Path Parameter)
+@app.route("/greet_user/<name>", methods=["GET"])
+def greet_user(name):
+    """Greets a user, using the name directly from the URL path."""
+    # How to call: http://127.0.0.1:5000/greet_user/Alex
+    return jsonify({"message": f"Hello, {name}! Welcome to the API."})
+
 # 10. Health Check (GET) - NEW
 @app.route("/health", methods=["GET"])
 def health_check():
