@@ -79,6 +79,20 @@ def greet_user(name):
     # How to call: http://127.0.0.1:5000/greet_user/Alex
     return jsonify({"message": f"Hello, {name}! Welcome to the API."})
 
+@app.route("/echo", methods=["POST"])
+def echo_request():
+    """Returns the JSON data sent to the endpoint."""
+    # How to call (e.g., using curl or Postman):
+    # curl -X POST -H "Content-Type: application/json" -d '{"status": "ok", "data": [1, 2, 3]}' http://127.0.0.1:5000/echo
+    
+    data = request.get_json()
+    if data is None:
+         return jsonify({"error": "Request body must be valid JSON"}), 400
+ 
+    return jsonify({"received_data": data})
+ 
+ 
+
 # 10. Health Check (GET) - NEW
 @app.route("/health", methods=["GET"])
 def health_check():
